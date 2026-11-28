@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shumi365.digital.statistics.sms.mapper.StatisticSmsAccountMapper">
+
+    <sql id="tableId">
+        statistic_sms_account
+    </sql>
+
+    <sql id="selectSumId">
+        select statistic_date                  as statisticDate,
+               IFNULL(sum(submit_counter), 0)  as totalCounter,
+               IFNULL(sum(success_counter), 0) as successCounter,
+               IFNULL(sum(fail_counter), 0)    as failCounter
+    </sql>
+
+    <sql id="whereSumId">
+        from
+        <include refid="tableId"/>
+        <where>
+            <if test="customerId != null ">
+                and customer_id = #{customerId}
+            </if>
+            <if test="account != null and account != '' ">
+                and account = #{account, jdbcType=VARCHAR}
+            </if>
+            <if test="queryStartDate != null ">
+                <!--                and statistic_date >= date_format(#{queryStartDate, jdbcType=DATE}, '%Y-%m-%d')-->
+                and statistic_date >= #{queryStartDate, jdbcType=DATE}
+            </if>
+            <if test="queryEndDate != null ">
+                <!--                <![CDATA[ and statistic_date <= date_format(#{queryEndDate, jdbcType=DATE}, '%Y-%m-%d') ]]>-->
+                <![CDATA[ and statistic_date <= #{queryEndDate, jdbcType=DATE} ]]>
+            </if>
+        </where>
+        group by statistic_date
+        order by statistic_date desc
+    </sql>
+
+    <select id="sumByStatisticDate"
+            parameterType="com.shumi365.digital.statistics.sms.domain.query.StatisticSmsAccountQuery"
+            resultType="com.shumi365.digital.core.common.domain.vo.SmsStatisticDateCounterVo">
+        <include refid="selectSumId"/>
+        <include refid="whereSumId"/>
+    </select>
+
+    <select id="statisticsByMonth"
+            parameterType="com.shumi365.digital.statistics.sms.domain.query.StatisticSmsAccountQuery"
+            resultType="com.shumi365.digital.core.common.domain.vo.SmsStatisticDateMonthCounterVo">
+        select date_format(statistic_date, '%Y-%m') as statisticDate, IFNULL(sum(submit_counter), 0) as totalCounter,
+        IFNULL(sum(success_counter), 0) as successCounter, IFNULL(sum(fail_counter), 0) as failCounter
+        from
+        <include refid="tableId"/>
+        <where>
+            <if test="customerId != null ">
+                and customer_id = #{customerId}
+            </if>
+            <if test="account != null and account != '' ">
+                and account = #{account, jdbcType=VARCHAR}
+            </if>
+            <if test="queryStartDate != null ">
+                <!--                and statistic_date >= date_format(#{queryStartDate, jdbcType=DATE}, '%Y-%m-%d')-->
+                and statistic_date >= #{queryStartDate, jdbcType=DATE}
+            </if>
+            <if test="queryEndDate != null ">
+                <!--                <![CDATA[ and statistic_date <= date_format(#{queryEndDate, jdbcType=DATE}, '%Y-%m-%d') ]]>-->
+                <![CDATA[ and statistic_date <= #{queryEndDate, jdbcType=DATE} ]]>
+            </if>
+        </where>
+        group by date_format(statistic_date, '%Y-%m')  <!-- 核心修改：按年月格式化结果分组 -->
+        order by date_format(statistic_date, '%Y-%m') desc  <!-- 按年月倒序（最新月份在前）-->
+    </select>
+</mapper>

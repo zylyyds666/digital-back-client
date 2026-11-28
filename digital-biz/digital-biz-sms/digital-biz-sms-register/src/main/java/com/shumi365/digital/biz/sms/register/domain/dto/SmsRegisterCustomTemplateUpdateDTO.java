@@ -1,0 +1,47 @@
+package com.shumi365.digital.biz.sms.register.domain.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+
+@Schema(description = "文本短信账号模板修改参数")
+@Data
+public class SmsRegisterCustomTemplateUpdateDTO {
+
+    @Schema(description = "id")
+    @NotNull(message = "id不能为空")
+    private Long id;
+
+    @Schema(description = "模板名称")
+    @NotBlank(message = "模板名称不能为空")
+    @Size(max = 50, message = "模板名称长度不能超过50字")
+    private String templateName;
+
+    @Schema(description = "模板内容")
+    @NotBlank(message = "模板内容不能为空")
+    @Size(max = 500, message = "模板内容长度不能超过500字")
+    private String templateContent;
+
+    @Schema(description = "签名Id")
+    @NotNull(message = "签名Id不能为空")
+    private Long signId;
+
+    @Schema(description = "模板类型：1-验证码 2-通知短信 3-推广短信")
+    @NotBlank(message = "模板类型不能为空")
+    private String bizType;
+
+    @Schema(description = "变量模板：0-否 1-是")
+    @NotNull(message = "变量模板不能为空")
+    private Integer variableFlag;
+
+    /**
+     * 检测参数
+     * @param
+     */
+    public void validate() {
+
+    }
+}

@@ -1,0 +1,41 @@
+package com.shumi365.digital.biz.sms.core.basic.service;
+
+import com.shumi365.digital.biz.sms.core.basic.domain.dto.SmsMobileBlackComplaintAddDTO;
+import com.shumi365.digital.biz.sms.core.basic.domain.dto.SmsMobileBlackComplaintUpdateDTO;
+import com.shumi365.digital.biz.sms.core.basic.domain.entity.SmsMobileBlackComplaint;
+import com.shumi365.digital.biz.sms.core.basic.domain.query.SmsMobileBlackComplaintPageQuery;
+import com.shumi365.digital.core.base.BaseService;
+import com.shumi365.digital.core.common.domain.vo.PageVo;
+
+
+/**
+ * 投诉黑名单接口
+ * @author qun
+ */
+public interface ISmsMobileBlackComplaintService extends BaseService<SmsMobileBlackComplaint> {
+
+    /**
+     * 分页查询
+     * @param pageQuery 查询
+     * @return PageVo<SmsMobileBlackComplaint>
+     */
+    PageVo<SmsMobileBlackComplaint> listByPage(SmsMobileBlackComplaintPageQuery pageQuery);
+
+    /**
+     * 添加
+     * @param addDTO 添加参数
+     */
+    void addSmsMobileBlackComplaint(SmsMobileBlackComplaintAddDTO addDTO);
+
+    /**
+     * 修改
+     * @param updateDTO 修改参数
+     */
+    void updateSmsMobileBlackComplaint(SmsMobileBlackComplaintUpdateDTO updateDTO);
+
+    /**
+     * 根据id删除
+     * @param ids 主键
+     */
+    void deleteSmsMobileBlackComplaintByIds(Long[] ids);
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.shumi365</groupId>
+        <artifactId>digital-biz-sms</artifactId>
+        <version>2.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 短信群发模块 -->
+    <artifactId>digital-biz-sms-send</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-account</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-gateway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-register</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-msg</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.quartz-scheduler</groupId>
+            <artifactId>quartz</artifactId>
+        </dependency>
+    </dependencies>
+</project>

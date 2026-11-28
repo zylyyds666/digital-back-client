@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shumi365.digital.auth.mapper.AuthMapper">
+
+    <sql id="selectUserId">
+        id as userId, username, password
+        ,nickname, mobile, email, user_type as userType, institution_id as institutionId
+        ,status, avatar ,admin_flag as adminFlag, create_time as createTime
+    </sql>
+
+    <select id="findByUserId" resultType="com.shumi365.digital.auth.domain.vo.LoginUser">
+        select <include refid="selectUserId" />
+        from sys_user
+        where del_flag='0' and id=#{userId}
+        order by create_time
+        limit 1
+    </select>
+
+    <select id="findByUsername" resultType="com.shumi365.digital.auth.domain.vo.LoginUser">
+      select <include refid="selectUserId" />
+      from sys_user
+      where del_flag='0' and user_type=#{userType} and username=#{username}
+      order by create_time
+      limit 1
+    </select>
+
+    <select id="findByMobile" resultType="com.shumi365.digital.auth.domain.vo.LoginUser">
+        select <include refid="selectUserId" />
+        from sys_user
+        where del_flag='0' and user_type=#{userType} and mobile=#{mobile}
+        order by create_time
+        limit 1
+    </select>
+
+    <select id="findByEmail" resultType="com.shumi365.digital.auth.domain.vo.LoginUser">
+        select <include refid="selectUserId" />
+        from sys_user
+        where del_flag='0' and user_type=#{userType} and email=#{email}
+        order by create_time
+        limit 1
+    </select>
+
+    <!-- 登录日志 -->
+    <sql id="tableIdLogLogin">
+		sys_log_login
+	</sql>
+
+    <!-- 保存登录日志 -->
+    <insert id="insertLogLogin" parameterType="com.shumi365.digital.auth.domain.dto.AuthLogLoginDTO">
+        insert into <include refid="tableIdLogLogin" /> (
+          id,log_type,request_uri,request_method,request_param,ip,address,device,browser,os,user_agent,cost_time,status,message,username,user_type,del_flag,create_time,create_by,update_time,update_by
+        )
+        values (
+            #{id, jdbcType=VARCHAR},
+            #{logType, jdbcType=VARCHAR},
+            #{requestUri, jdbcType=VARCHAR},
+            #{requestMethod, jdbcType=VARCHAR},
+            #{requestParam, jdbcType=INTEGER},
+            #{ip, jdbcType=VARCHAR},
+            #{address, jdbcType=VARCHAR},
+            #{device, jdbcType=VARCHAR},
+            #{browser, jdbcType=VARCHAR},
+            #{os, jdbcType=VARCHAR},
+            #{userAgent, jdbcType=VARCHAR},
+            #{costTime, jdbcType=INTEGER},
+            #{status, jdbcType=VARCHAR},
+            #{message, jdbcType=VARCHAR},
+            #{username, jdbcType=VARCHAR},
+            #{userType, jdbcType=VARCHAR},
+            #{delFlag, jdbcType=INTEGER},
+            #{createBy, jdbcType=VARCHAR},
+            #{createTime, jdbcType=TIMESTAMP},
+            #{updateBy, jdbcType=VARCHAR},
+            #{updateTime, jdbcType=TIMESTAMP}
+        )
+    </insert>
+
+    <!-- 登录用户 -->
+    <sql id="tableIdLoginUser">
+		sys_user
+	</sql>
+
+    <!-- 更新用户密码 -->
+    <update id="updateUserPassword">
+        update <include refid="tableIdLoginUser" />
+        <set>
+            password=#{password, jdbcType=VARCHAR}
+        </set>
+        where id=#{userId}
+    </update>
+
+    <!-- 更新用户手机号 -->
+    <update id="updateUserMobile">
+        update <include refid="tableIdLoginUser" />
+        <set>
+            mobile=#{mobile, jdbcType=VARCHAR}
+        </set>
+        where id=#{userId}
+    </update>
+
+    <!-- 更新登录用户 -->
+    <update id="updateLoginUser" parameterType="com.shumi365.digital.auth.domain.dto.AuthUpdateLoginUserDTO">
+        update <include refid="tableIdLoginUser" />
+        <set>
+            login_ip=#{loginIp, jdbcType=VARCHAR},
+            login_address=#{loginAddress, jdbcType=VARCHAR},
+            login_device=#{loginDevice, jdbcType=VARCHAR},
+            login_time=#{loginTime, jdbcType=TIMESTAMP}
+        </set>
+        where id=#{userId}
+    </update>
+</mapper>

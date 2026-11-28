@@ -1,0 +1,98 @@
+package com.shumi365.digital.record.sms.domain.query;
+
+import cn.hutool.core.util.ObjUtil;
+import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.shumi365.digital.core.common.domain.query.AbstractPageQuery;
+import com.shumi365.digital.record.sms.domain.entity.RecordSmsTime;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+@Schema(description = "文本短信定时记录分页查询")
+@Data
+public class RecordSmsTimePageQuery extends AbstractPageQuery<RecordSmsTime> {
+
+    @Schema(description = "产品代码")
+    private String productCode;
+
+    @Schema(description = "客户Id")
+    private Long customerId;
+
+    @Schema(description = "客户账号")
+    private String account;
+
+    @Schema(description = "协议类型：cmpp2.0/http")
+    private String protocolType;
+
+    @Schema(description = "业务类型：字典值")
+    private String businessType;
+
+    @Schema(description = "消息ID")
+    private String messageId;
+
+    @Schema(description = "批次ID")
+    private String batchId;
+
+    @Schema(description = "客户自定义ID")
+    private String userRequestId;
+
+    @Schema(description = "模板编号")
+    private String templateCode;
+
+    @Schema(description = "服务代码")
+    private String serviceCode;
+
+    @Schema(description = "签名")
+    private String signName;
+
+    @Schema(description = "内容")
+    private String content;
+
+    @Schema(description = "验证码标记：0-否 1-是")
+    private Integer captchaFlag;
+
+    @Schema(description = "手机号")
+    private String mobile;
+
+    @Schema(description = "运营商：1-移动 2-联通 3-电信")
+    private Integer operator;
+
+    @Schema(description = "省份代码")
+    private String provinceCode;
+
+    @Schema(description = "城市代码")
+    private String cityCode;
+
+    @Schema(description = "通道编号")
+    private String gateway;
+
+    @Override
+    public LambdaQueryWrapper<RecordSmsTime> addLambdaQueryCondition() {
+        LambdaQueryWrapper<RecordSmsTime> queryWrapper = new LambdaQueryWrapper<>();
+
+        queryWrapper.eq(StrUtil.isNotBlank(productCode), RecordSmsTime::getProductCode, StrUtil.trim(productCode));
+        queryWrapper.eq(ObjUtil.isNotNull(customerId), RecordSmsTime::getCustomerId, customerId);
+        queryWrapper.eq(StrUtil.isNotBlank(account), RecordSmsTime::getAccount, StrUtil.trim(account));
+        queryWrapper.eq(StrUtil.isNotBlank(protocolType), RecordSmsTime::getProtocolType, StrUtil.trim(protocolType));
+        queryWrapper.eq(StrUtil.isNotBlank(businessType), RecordSmsTime::getBusinessType, StrUtil.trim(businessType));
+        queryWrapper.eq(StrUtil.isNotBlank(messageId), RecordSmsTime::getMessageId, StrUtil.trim(messageId));
+        queryWrapper.eq(StrUtil.isNotBlank(batchId), RecordSmsTime::getBatchId, StrUtil.trim(batchId));
+        queryWrapper.eq(StrUtil.isNotBlank(userRequestId), RecordSmsTime::getUserRequestId, StrUtil.trim(userRequestId));
+        queryWrapper.eq(StrUtil.isNotBlank(templateCode), RecordSmsTime::getTemplateCode, StrUtil.trim(templateCode));
+        queryWrapper.eq(StrUtil.isNotBlank(serviceCode), RecordSmsTime::getServiceCode, StrUtil.trim(serviceCode));
+        queryWrapper.eq(StrUtil.isNotBlank(signName), RecordSmsTime::getSignName, StrUtil.trim(signName));
+        queryWrapper.like(StrUtil.isNotBlank(content), RecordSmsTime::getContent, StrUtil.trim(content));
+        queryWrapper.eq(ObjUtil.isNotNull(captchaFlag), RecordSmsTime::getCaptchaFlag, captchaFlag);
+        queryWrapper.eq(StrUtil.isNotBlank(mobile), RecordSmsTime::getMobile, StrUtil.trim(mobile));
+        queryWrapper.eq(ObjUtil.isNotNull(operator), RecordSmsTime::getOperator, operator);
+        queryWrapper.eq(StrUtil.isNotBlank(provinceCode), RecordSmsTime::getProvinceCode, StrUtil.trim(provinceCode));
+        queryWrapper.eq(StrUtil.isNotBlank(cityCode), RecordSmsTime::getCityCode, StrUtil.trim(cityCode));
+        queryWrapper.eq(StrUtil.isNotBlank(gateway), RecordSmsTime::getGateway, StrUtil.trim(gateway));
+        if (ObjUtil.isNotNull(getQueryStartDate())) {
+            queryWrapper.apply("DATE(submit_time) = DATE({0})", getQueryStartDate());
+        }
+        queryWrapper.orderByDesc(RecordSmsTime::getCreateTime);
+
+        return queryWrapper;
+    }
+}

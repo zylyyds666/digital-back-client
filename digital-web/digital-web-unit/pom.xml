@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+		<groupId>com.shumi365</groupId>
+		<artifactId>digital-web</artifactId>
+		<version>2.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>digital-web-unit</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.codecentric</groupId>
+            <artifactId>spring-boot-admin-starter-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>de.codecentric</groupId>
+            <artifactId>spring-boot-admin-starter-client</artifactId>
+        </dependency>
+        <!-- Actuator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 引入功能模块 -->
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-auth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-account</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-register</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-partner</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-statistics-sms</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.shumi365</groupId>
+            <artifactId>digital-biz-sms-send</artifactId>
+            <version>2.0.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- 测试 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

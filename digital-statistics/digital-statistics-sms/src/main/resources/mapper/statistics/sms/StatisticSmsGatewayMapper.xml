@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shumi365.digital.statistics.sms.mapper.StatisticSmsGatewayMapper">
+
+    <sql id="tableId">
+        statistic_sms_gateway
+    </sql>
+
+    <sql id="selectSumId">
+        select statistic_date as statisticDate, IFNULL(sum(send_counter), 0) as totalCounter, IFNULL(sum(success_counter), 0) as successCounter, IFNULL(sum(fail_counter), 0) as failCounter
+    </sql>
+
+    <sql id="whereSumId">
+        from <include refid="tableId" />
+        <where>
+            <if test="supplierId != null ">
+                and supplier_id = #{supplierId, jdbcType=BIGINT}
+            </if>
+            <if test="gateway != null and gateway != '' ">
+                and gateway = #{gateway, jdbcType=VARCHAR}
+            </if>
+            <if test="queryStartDate != null ">
+                and statistic_date >= #{queryStartDate, jdbcType=DATE}
+            </if>
+            <if test="queryEndDate != null ">
+                <![CDATA[ and statistic_date <= #{queryEndDate, jdbcType=DATE} ]]>
+            </if>
+        </where>
+        group by statistic_date
+        order by statistic_date desc
+    </sql>
+
+    <select id="sumByStatisticDate" parameterType="com.shumi365.digital.statistics.sms.domain.query.StatisticSmsGatewayQuery"
+            resultType="com.shumi365.digital.core.common.domain.vo.SmsStatisticDateCounterVo">
+        <include refid="selectSumId" />
+        <include refid="whereSumId" />
+    </select>
+
+    <select id="statisticsByMonth"
+            parameterType="com.shumi365.digital.statistics.sms.domain.query.StatisticSmsGatewayQuery"
+            resultType="com.shumi365.digital.core.common.domain.vo.SmsStatisticDateMonthCounterVo">
+        select date_format(statistic_date, '%Y-%m') as statisticDate, IFNULL(sum(send_counter), 0) as totalCounter,
+        IFNULL(sum(success_counter), 0) as successCounter, IFNULL(sum(fail_counter), 0) as failCounter
+        from
+        <include refid="tableId"/>
+        <where>
+            <if test="supplierId != null ">
+                and supplier_id = #{supplierId, jdbcType=BIGINT}
+            </if>
+            <if test="gateway != null and gateway != '' ">
+                and gateway = #{gateway, jdbcType=VARCHAR}
+            </if>
+            <if test="queryStartDate != null ">
+                and statistic_date >= #{queryStartDate, jdbcType=DATE}
+            </if>
+            <if test="queryEndDate != null ">
+                <![CDATA[ and statistic_date <= #{queryEndDate, jdbcType=DATE} ]]>
+            </if>
+        </where>
+        group by date_format(statistic_date, '%Y-%m')  <!-- 核心修改：按年月格式化结果分组 -->
+        order by date_format(statistic_date, '%Y-%m') desc  <!-- 按年月倒序（最新月份在前） -->
+    </select>
+
+</mapper>

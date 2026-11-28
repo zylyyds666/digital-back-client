@@ -1,0 +1,56 @@
+package com.shumi365.digital.file.manage;
+
+import com.shumi365.digital.core.common.domain.vo.OssSetting;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.InputStream;
+
+/**
+ * @author qun
+ */
+public interface FileManage {
+
+    /**
+     * 获取配置
+     *
+     * @return
+     */
+    OssSetting getOssSetting();
+
+    /**
+     * 文件流上传
+     *
+     * @param inputStream
+     * @param key
+     * @param file
+     * @return
+     */
+    String inputStreamUpload(InputStream inputStream, String key, MultipartFile file);
+
+    String inputStreamUpload(InputStream inputStream, String key);
+
+    /**
+     * 重命名文件
+     *
+     * @param fromKey
+     * @param toKey
+     * @return
+     */
+    String renameFile(String fromKey, String toKey);
+
+    /**
+     * 拷贝文件
+     *
+     * @param fromKey
+     * @param toKey
+     * @return
+     */
+    String copyFile(String fromKey, String toKey);
+
+    /**
+     * 删除文件
+     *
+     * @param key
+     */
+    void deleteFile(String key);
+}
