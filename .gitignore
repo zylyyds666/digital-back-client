@@ -24,6 +24,9 @@ logs/
 *.log.*
 *.hprof
 
+# Client tests are kept locally and are not published
+/digital-web/digital-web-unit/src/test/
+
 # Local credentials and environment overrides
 .env
 .env.*
