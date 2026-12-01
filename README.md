@@ -20,6 +20,7 @@
 
 ## 验证
 
-- 编译全部模块与测试：`mvn -DskipTests clean test-compile`。
-- 运行不连接数据库的账号与通道回归测试：`mvn -pl digital-web/digital-web-unit -am -Dtest=SmsClientAccountTest,SmsGatewayConfigurationTest -Dsurefire.failIfNoSpecifiedTests=false test`。
-- 现有 `SmsSendTest` 依赖真实数据库，运行前请准备独立测试环境。
+- 编译全部模块及本地已有测试：`mvn -DskipTests clean test-compile`。
+- `digital-web/digital-web-unit/src/test/` 仅在本地保留，已加入 Git 忽略规则，不随仓库分发。
+- 本地已有测试文件时，可运行不连接数据库的账号与通道回归测试：`mvn -pl digital-web/digital-web-unit -am -Dtest=SmsClientAccountTest,SmsGatewayConfigurationTest -Dsurefire.failIfNoSpecifiedTests=false test`。
+- 本地 `SmsSendTest` 依赖真实数据库，运行前请准备独立测试环境。
